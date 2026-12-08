@@ -1,0 +1,14 @@
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <h3>Menu</h3>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu lateral">
+        <ul>
+            <li><a href="/lp3_projeto/">Início</a></li>
+            <li><a href="/lp3_projeto/falecidos">Falecidos</a></li>
+            <li><a href="/lp3_projeto/planos">Planos Funebres</a></li>
+            <li><a href="/lp3_projeto/usuarios">Usuários</a></li>
+        </ul>
+    </nav>
+</aside>

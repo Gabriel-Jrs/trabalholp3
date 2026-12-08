@@ -1,0 +1,49 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+
+<div class="page-layout">
+    <?php include __DIR__ . '/../layout/nav.php'; ?>
+
+    <div class="content-panel">
+        <div class="header-action">
+            <h3>Editar Plano</h3>
+        </div>
+
+        <?php if (isset($erro)): ?>
+            <div class="alert alert-danger"><?= $erro ?></div>
+        <?php endif; ?>
+
+        
+        <form action="/lp3_projeto/planos/editar?id=<?= $dado['id'] ?>" method="POST" class="card-form">
+            <div class="form-group">
+                <label for="plano">Nome do Plano:</label>
+                <input type="text" id="plano" name="plano" value="<?= htmlspecialchars($dado['plano']) ?>" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="valor">Valor:</label>
+                <input type="number" id="valor" name="valor" step="0.01" value="<?= htmlspecialchars($dado['valor']) ?>" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="categoria">Categoria:</label>
+                <select name="categoria" id="categoria" required class="form-select" required>
+                    <option value="">Selecione uma categoria</option>
+                    <?php foreach ($categorias as $categoria): ?>
+                        <option value="<?= $categoria['id'] ?>" <?= $categoria['id'] == $dado['categoria_id'] ? 'selected' : '' ?>>
+                            <?= $categoria['categoria'] ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="descricao">Descrição do Plano:</label>
+                <textarea id="descricao" name="descricao" required class="form-control"><?= htmlspecialchars($dado['descricao']) ?></textarea>
+            </div>
+
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Atualizar</button>
+                <a href="/lp3_projeto/planos" class="btn btn-secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<?php include __DIR__ . '/../layout/footer.php'; ?>
